@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<style>body { opacity: 0; } body.ready { opacity: 1; }</style>
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+		<link rel="preload" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,200..900;1,200..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" as="style">
+		<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,200..900;1,200..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+		<link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" as="style">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+		
+		<link href="../_app/immutable/assets/0.Cm3yZeGG.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/4.FdkzCsjl.css" rel="stylesheet">
+		<link rel="modulepreload" href="../_app/immutable/entry/start.CKdqmcRY.js">
+		<link rel="modulepreload" href="../_app/immutable/chunks/BpbVYoY_.js">
+		<link rel="modulepreload" href="../_app/immutable/chunks/Bxj6w3_C.js">
+		<link rel="modulepreload" href="../_app/immutable/entry/app.DP7f2JDP.js">
+		<link rel="modulepreload" href="../_app/immutable/chunks/C6nR63fL.js">
+		<link rel="modulepreload" href="../_app/immutable/chunks/pdQLUMrD.js">
+		<link rel="modulepreload" href="../_app/immutable/chunks/D14ZoWo8.js">
+		<link rel="modulepreload" href="../_app/immutable/chunks/B950Ik1S.js">
+		<link rel="modulepreload" href="../_app/immutable/chunks/BlLkMVRd.js">
+		<link rel="modulepreload" href="../_app/immutable/chunks/BYRen4uz.js">
+		<link rel="modulepreload" href="../_app/immutable/chunks/C7aqMYam.js">
+		<link rel="modulepreload" href="../_app/immutable/nodes/0.EN_ezXZb.js">
+		<link rel="modulepreload" href="../_app/immutable/chunks/VkCAvHaa.js">
+		<link rel="modulepreload" href="../_app/immutable/chunks/BhvhBxMY.js">
+		<link rel="modulepreload" href="../_app/immutable/chunks/CyWrs-f6.js">
+		<link rel="modulepreload" href="../_app/immutable/nodes/4.DGx8LtlY.js">
+		<link rel="modulepreload" href="../_app/immutable/chunks/FeEEhaeT.js"><!--[--><meta name="description" content="how to write, illustrate, and publish posts"> <link rel="canonical" href="https://av-01.github.io/blog/how-to-blog"> <meta name="robots" content="index, follow"> <meta name="author" content="AV Mishra"> <meta property="og:type" content="website"> <meta property="og:title" content="AV Mishra - How this blog works"> <meta property="og:description" content="how to write, illustrate, and publish posts"> <meta property="og:url" content="https://av-01.github.io/blog/how-to-blog"> <meta property="og:site_name" content="AV Mishra"><!--]--><title>AV Mishra - How this blog works</title>
+	</head>
+	<body data-sveltekit-preload-data="hover" class="bg-white min-h-screen">
+		<div style="display: contents"><!--[--><!--[--><!----><div class="container mx-auto max-w-2xl p-4 pb-48"><div class="flex items-start min-[480px]:items-center justify-between mt-8"><a href="../" class="font-serif text-3xl font-semibold">AV Mishra</a> <nav class="font-serif text-base flex flex-col min-[480px]:flex-row items-end min-[480px]:items-center gap-1 min-[480px]:gap-4"><div class="text-right min-[480px]:text-center"><a href="../blog" class="link-highlight font-bold">blog</a></div> <div class="text-right min-[480px]:text-center"><a href="../notes" class="link-highlight">notes</a></div> <div class="text-right min-[480px]:text-center"><a href="../misc" class="link-highlight">misc</a></div></nav></div> <div class="page-content svelte-1yil0ln"><!----><!----><!----> <main><article class="font-serif mt-12 mb-24"><h1 class="font-serif text-[2.5rem] font-bold leading-tight">How this blog works</h1> <div class="mt-6 pl-4 border-l-2 border-gray-200 py-3 bg-gray-50/50"><div class="text-gray-600 text-base">December 4, 2026</div> <!--[--><div class="mt-2 text-gray-600 text-base">how to write, illustrate, and publish posts</div><!--]--></div> <div class="markdown mt-12 leading-relaxed"><!----><p>This page is the manual for the blog. It is unlisted, so it does not show up on <code>/blog</code>, but it is still built and reachable at <code>/blog/how-to-blog</code>.</p> <h2>Writing a post</h2> <p>Every post is one markdown file in <code>src/posts/</code>. The filename becomes the URL:</p> <pre class="language-undefined"><!----><code class="language-undefined">src/posts/my-trip.md  -&gt;  /blog/my-trip</code><!----></pre> <p>Start the file with frontmatter:</p> <pre class="language-md"><!----><code class="language-md"><span class="token front-matter-block"><span class="token punctuation">---</span>
+<span class="token front-matter yaml language-yaml">title: My trip
+date: '2026-12-04'
+description: one line shown under the title on /blog
+publish: True</span>
+<span class="token punctuation">---</span></span></code><!----></pre> <table><thead><tr><th>Field</th><th>What it does</th></tr></thead><tbody><tr><td><code>title</code></td><td>heading on the post and on <code>/blog</code></td></tr><tr><td><code>date</code></td><td><code>YYYY-MM-DD</code>; the list sorts newest first</td></tr><tr><td><code>description</code></td><td>optional; shown under the title in the list</td></tr><tr><td><code>publish</code></td><td><code>False</code> keeps the post out of <code>/blog</code></td></tr><tr><td><code>unlisted</code></td><td><code>True</code> does the same, for posts you want to share by link only</td></tr></tbody></table> <p>Both flags still build the page and prerender it — think “hidden from the
+index”, not “private”. Delete the file to remove the URL entirely. Omit both
+fields (or set <code>publish: True</code>) to make a post public.</p> <h2>Previewing</h2> <pre class="language-bash"><!----><code class="language-bash"><span class="token function">npm</span> run dev</code><!----></pre> <p>Open <code>http://localhost:5173/blog</code>. The Firestore emulator is only needed for <code>/notes</code>, never for the blog.</p> <h2>Images</h2> <p>Put image files in <code>static/blog/</code> (create the folder if it is missing). Anything
+inside <code>static/</code> is served from the site root, so a file at <code>static/blog/sunset.jpg</code> is available at <code>/blog/sunset.jpg</code>.</p> <p>Markdown syntax:</p> <pre class="language-md"><!----><code class="language-md"><span class="token url"><span class="token operator">!</span>[<span class="token content">sunset over the bay</span>](<span class="token url">/blog/sunset.jpg</span>)</span></code><!----></pre> <p>Use a leading slash. If you write a relative path instead, the browser resolves
+it against <code>/blog/</code>, which usually works for posts but breaks as soon as you link
+with a trailing slash or move the post.</p> <p>Raw HTML works too, which is how you control size, framing, and video:</p> <pre class="language-html"><!----><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>img</span> <span class="token attr-name">src</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/blog/sunset.jpg<span class="token punctuation">"</span></span> <span class="token attr-name">alt</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>sunset<span class="token punctuation">"</span></span> <span class="token attr-name">style</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>width: 100%; max-width: 500px;<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>video</span> <span class="token attr-name">controls</span> <span class="token attr-name">src</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/blog/demo.mp4<span class="token punctuation">"</span></span> <span class="token attr-name">style</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>width: 100%; max-width: 640px;<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>video</span><span class="token punctuation">></span></span></code><!----></pre> <p>Keep images reasonably small (a few hundred KB); they are committed to the
+repo and shipped with the site.</p> <h2>Formatting notes</h2> <ul><li>Markdown headings, lists, links, quotes, and fenced code blocks all work.</li> <li>Raw HTML is allowed and is how existing posts laid out grids and videos.</li> <li>The markdown is compiled as a Svelte component, so a literal curly brace can
+be read as an expression. Escape it as <code>{</code> if you need one in prose.</li> <li><code>description</code> is plain text; keep it to one sentence.</li></ul> <h2>Publishing</h2> <p>The site is statically built, so a post only goes live after a rebuild:</p> <pre class="language-bash"><!----><code class="language-bash"><span class="token function">npm</span> run build     <span class="token comment"># catches broken frontmatter/markdown</span>
+<span class="token function">npm</span> run deploy    <span class="token comment"># once GitHub Pages is wired up</span></code><!----></pre> <p>If a post is meant to stay private, leave <code>publish: False</code> in the frontmatter
+before deploying.</p><!----></div></article></main><!----><!----></div></div><!----><!--]--> <!--[!--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_199ubiy = {
+						base: new URL("..", location).pathname.slice(0, -1)
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("../_app/immutable/entry/start.CKdqmcRY.js"),
+						import("../_app/immutable/entry/app.DP7f2JDP.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 4],
+							data: [null,{"type":"data","data":null,"uses":{}}],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+	</body>
+</html>
