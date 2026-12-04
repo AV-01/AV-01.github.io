@@ -3,12 +3,12 @@ import { getFirestore, connectFirestoreEmulator } from 'firebase/firestore';
 import { browser, dev } from '$app/environment';
 
 const firebaseConfig = {
-    apiKey: "AIzaSyAaqDVxolZFagNkLHIWMIe0CsEeM0oQh78",
-    authDomain: "kylehe-notes.firebaseapp.com",
-    projectId: "kylehe-notes",
-    storageBucket: "kylehe-notes.firebasestorage.app",
-    messagingSenderId: "751334076604",
-    appId: "1:751334076604:web:5627979301ef4cec0320b9"
+    apiKey: "AIzaSyA9Wyh3JvvCZQotmYb0RcKchWPG2lR5efc",
+    authDomain: "av-personal-site.firebaseapp.com",
+    projectId: "av-personal-site",
+    storageBucket: "av-personal-site.firebasestorage.app",
+    messagingSenderId: "114016810980",
+    appId: "1:114016810980:web:1ef40ba278e84e096fb9f1"
 };
 
 const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
