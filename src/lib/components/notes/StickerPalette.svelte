@@ -38,7 +38,7 @@
 </script>
 
 <aside class="palette flex flex-col gap-3">
-    <p class="palette-title mb-[0.4rem] flex w-full items-center justify-between gap-[0.35rem] text-[1.8rem] text-black [font-family:'KyleHandwriting','Comic_Sans_MS','Comic_Sans',ui-serif,system-ui]">
+    <p class="palette-title mb-[0.4rem] flex w-full items-center justify-between gap-[0.35rem] text-[1.8rem] text-black [font-family:'Comic_Sans_MS','Comic_Sans',ui-serif,system-ui]">
         <span class="palette-title-text flex-1 text-left">add stickers!</span>
         <button
             type="button"
