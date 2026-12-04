@@ -41,7 +41,7 @@
 
 <div class="container mx-auto max-w-2xl p-4 pb-48">
     <div class="flex items-start min-[480px]:items-center justify-between mt-8">
-        <a href="{base}/" class="font-serif text-3xl font-semibold">kylehe.com</a>
+        <a href="{base}/" class="font-serif text-3xl font-semibold">AV Mishra</a>
         <nav class="font-serif text-base flex flex-col min-[480px]:flex-row items-end min-[480px]:items-center gap-1 min-[480px]:gap-4">
             <div class="text-right min-[480px]:text-center">
                 <a 
@@ -70,6 +70,13 @@
     <div bind:this={contentEl} class="page-content" class:enter={entering} on:animationend={handleAnimationEnd}>
         <slot />
     </div>
+
+    <footer class="mt-24 border-t border-gray-200 pt-4 font-serif text-sm text-gray-600">
+        design &amp; code by
+        <a href="https://kylehe.com" class="link-highlight" target="_blank" rel="noopener noreferrer">Kyle He</a>,
+        forked with credit from
+        <a href="https://github.com/kyle-he/kyle-he.github.io" class="link-highlight" target="_blank" rel="noopener noreferrer">his repo</a>.
+    </footer>
 </div>
 
 <style>

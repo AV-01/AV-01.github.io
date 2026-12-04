@@ -12,7 +12,7 @@
 
 <Metadata
     meta={{
-        title: "Kyle He - Misc",
+        title: "AV Mishra - Misc",
         description: "misc",
     }}
 />

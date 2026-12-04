@@ -5,7 +5,7 @@
 
 <Metadata
     meta={{
-        title: "Kyle He - Resume",
+        title: "AV Mishra - Resume",
         description: "my resume",
     }}
 />
