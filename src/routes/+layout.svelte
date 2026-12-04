@@ -70,13 +70,6 @@
     <div bind:this={contentEl} class="page-content" class:enter={entering} on:animationend={handleAnimationEnd}>
         <slot />
     </div>
-
-    <footer class="mt-24 border-t border-gray-200 pt-4 font-serif text-sm text-gray-600">
-        design &amp; code by
-        <a href="https://kylehe.com" class="link-highlight" target="_blank" rel="noopener noreferrer">Kyle He</a>,
-        forked with credit from
-        <a href="https://github.com/kyle-he/kyle-he.github.io" class="link-highlight" target="_blank" rel="noopener noreferrer">his repo</a>.
-    </footer>
 </div>
 
 <style>

@@ -1,0 +1,96 @@
+---
+title: How this blog works
+date: '2026-12-04'
+description: how to write, illustrate, and publish posts
+unlisted: True
+---
+
+This page is the manual for the blog. It is unlisted, so it does not show up on
+`/blog`, but it is still built and reachable at `/blog/how-to-blog`.
+
+## Writing a post
+
+Every post is one markdown file in `src/posts/`. The filename becomes the URL:
+
+```
+src/posts/my-trip.md  ->  /blog/my-trip
+```
+
+Start the file with frontmatter:
+
+```md
+---
+title: My trip
+date: '2026-12-04'
+description: one line shown under the title on /blog
+publish: True
+---
+```
+
+| Field | What it does |
+| --- | --- |
+| `title` | heading on the post and on `/blog` |
+| `date` | `YYYY-MM-DD`; the list sorts newest first |
+| `description` | optional; shown under the title in the list |
+| `publish` | `False` keeps the post out of `/blog` |
+| `unlisted` | `True` does the same, for posts you want to share by link only |
+
+Both flags still build the page and prerender it — think "hidden from the
+index", not "private". Delete the file to remove the URL entirely. Omit both
+fields (or set `publish: True`) to make a post public.
+
+## Previewing
+
+```bash
+npm run dev
+```
+
+Open `http://localhost:5173/blog`. The Firestore emulator is only needed for
+`/notes`, never for the blog.
+
+## Images
+
+Put image files in `static/blog/` (create the folder if it is missing). Anything
+inside `static/` is served from the site root, so a file at
+`static/blog/sunset.jpg` is available at `/blog/sunset.jpg`.
+
+Markdown syntax:
+
+```md
+![sunset over the bay](/blog/sunset.jpg)
+```
+
+Use a leading slash. If you write a relative path instead, the browser resolves
+it against `/blog/`, which usually works for posts but breaks as soon as you link
+with a trailing slash or move the post.
+
+Raw HTML works too, which is how you control size, framing, and video:
+
+```html
+<img src="/blog/sunset.jpg" alt="sunset" style="width: 100%; max-width: 500px;" />
+
+<video controls src="/blog/demo.mp4" style="width: 100%; max-width: 640px;"></video>
+```
+
+Keep images reasonably small (a few hundred KB); they are committed to the
+repo and shipped with the site.
+
+## Formatting notes
+
+- Markdown headings, lists, links, quotes, and fenced code blocks all work.
+- Raw HTML is allowed and is how existing posts laid out grids and videos.
+- The markdown is compiled as a Svelte component, so a literal curly brace can
+  be read as an expression. Escape it as `&#123;` if you need one in prose.
+- `description` is plain text; keep it to one sentence.
+
+## Publishing
+
+The site is statically built, so a post only goes live after a rebuild:
+
+```bash
+npm run build     # catches broken frontmatter/markdown
+npm run deploy    # once GitHub Pages is wired up
+```
+
+If a post is meant to stay private, leave `publish: False` in the frontmatter
+before deploying.
