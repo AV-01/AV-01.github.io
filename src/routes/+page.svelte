@@ -5,8 +5,8 @@
 
 <Metadata
   meta={{
-    title: "AV Mishra",
-    description: "AV Mishra's personal website",
+    title: "av mishra",
+    description: "av mishra's personal website",
   }}
 />
 

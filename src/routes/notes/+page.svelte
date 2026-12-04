@@ -849,7 +849,7 @@
 
 <Metadata
     meta={{
-        title: "AV Mishra - Notes",
+        title: "av mishra - notes",
         description: "notes",
     }}
 />

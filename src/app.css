@@ -2,6 +2,17 @@
 @tailwind components;
 @tailwind utilities;
 
+body {
+    text-transform: lowercase;
+}
+
+pre,
+code,
+kbd,
+samp {
+    text-transform: none;
+}
+
 @font-face {
     font-family: "HelveticaCondensed";
     src: url("/fonts/Helvetica_LT_Std_Condensed.woff2") format("woff2");

@@ -7,8 +7,8 @@
 
 <Metadata
     meta={{
-        title: "AV Mishra - Resume",
-        description: "AV Mishra's resume",
+        title: "av mishra - resume",
+        description: "av mishra's resume",
     }}
 />
 
@@ -21,7 +21,7 @@
 
     <iframe
         src={pdf}
-        title="AV Mishra's resume"
+        title="av mishra's resume"
         class="mt-8 h-[80vh] w-full border border-gray-200"
     ></iframe>
 </main>

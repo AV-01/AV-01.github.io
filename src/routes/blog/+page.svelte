@@ -27,7 +27,7 @@
 </script>
 
 <Metadata meta={{
-    title: "AV Mishra - Blog",
+    title: "av mishra - blog",
     description: "my blog",
 }} />
 

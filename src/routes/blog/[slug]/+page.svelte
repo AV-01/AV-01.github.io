@@ -38,8 +38,8 @@
 </script>
 
 <Metadata meta={{
-    title: `AV Mishra - ${data.metadata.title}`,
-    description: data.metadata.description || `${data.metadata.title} - by AV Mishra`,
+    title: `av mishra - ${data.metadata.title}`,
+    description: data.metadata.description || `${data.metadata.title} - by av mishra`,
 }} />
 
 <main>

@@ -41,7 +41,7 @@
 
 <div class="container mx-auto max-w-2xl p-4 pb-48">
     <div class="flex items-start min-[480px]:items-center justify-between mt-8">
-        <a href="{base}/" class="font-serif text-3xl font-semibold">AV Mishra</a>
+        <a href="{base}/" class="font-serif text-3xl font-semibold">av mishra</a>
         <nav class="font-serif text-base flex flex-col min-[480px]:flex-row items-end min-[480px]:items-center gap-1 min-[480px]:gap-4">
             <div class="text-right min-[480px]:text-center">
                 <a 
