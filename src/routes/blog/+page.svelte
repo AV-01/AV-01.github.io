@@ -6,6 +6,7 @@
 
     /** @type {Array<{ slug: string, metadata: { title: string, date: string, description?: string } }>} */
     let posts = [];
+    let loaded = false;
 
     /** @param {string} dateString */
     function formatDate(dateString) {
@@ -21,6 +22,7 @@
 
     onMount(async () => {
         posts = await getAllPosts();
+        loaded = true;
     });
 </script>
 
@@ -31,6 +33,11 @@
 
 <main>
     <div class="mt-12">
+        {#if loaded && posts.length === 0}
+            <p class="font-serif text-base text-left mt-8 text-gray-600">
+                no posts yet.
+            </p>
+        {/if}
         {#each posts as post}
             <article class="mt-8 pb-8 border-b border-gray-200">
                 <h2 class="font-serif text-2xl font-semibold">

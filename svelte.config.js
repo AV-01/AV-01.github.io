@@ -14,7 +14,7 @@ const config = {
 
     kit: {
         adapter: adapter({
-            fallback: '200.html',  // Use this for dynamic fallback routing (SPA mode)
+            fallback: '404.html',  // GitHub Pages serves this for unknown routes
             strict: false  // Set to false to bypass the dynamic route restriction if needed
         }),
         prerender: {
