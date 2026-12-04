@@ -17,9 +17,6 @@ const config = {
             fallback: '200.html',  // Use this for dynamic fallback routing (SPA mode)
             strict: false  // Set to false to bypass the dynamic route restriction if needed
         }),
-        paths: {
-            base: process.env.NODE_ENV === 'production' ? '/kyle-he.github.io' : '',
-        },
         prerender: {
             entries: ['*']  // Tries to prerender all routes
         }
