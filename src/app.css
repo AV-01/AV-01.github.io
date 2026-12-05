@@ -2,8 +2,60 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+    color-scheme: light;
+    --page-bg: #ffffff;
+    --surface: #f5f5f4;
+    --surface-hover: #e7e5e4;
+    --foreground: #1c1917;
+    --muted: #625d58;
+    --border: #d6d3d1;
+    --link: #1d4ed8;
+    --link-hover: #1e3a8a;
+    --focus: #2563eb;
+    --danger: #b91c1c;
+    --success: #166534;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --page-bg: #191a1c;
+    --surface: #242529;
+    --surface-hover: #303237;
+    --foreground: #efede8;
+    --muted: #b8b3aa;
+    --border: #45474d;
+    --link: #9dbfff;
+    --link-hover: #c8dcff;
+    --focus: #b8d2ff;
+    --danger: #ffa5a5;
+    --success: #a2dfae;
+}
+
+html {
+    background-color: var(--page-bg);
+}
+
 body {
+    background-color: var(--page-bg);
+    color: var(--foreground);
     text-transform: lowercase;
+}
+
+:root[data-theme-ready] body {
+    transition: background-color 180ms ease, color 180ms ease;
+}
+
+:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root[data-theme-ready] body,
+    .link-highlight {
+        transition: none;
+    }
 }
 
 pre,
@@ -35,7 +87,12 @@ samp {
 
 @layer components {
     .link-highlight {
-        @apply text-blue-700 hover:text-blue-900 transition-colors duration-100;
+        color: var(--link);
+        transition: color 180ms ease;
+    }
+
+    .link-highlight:hover {
+        color: var(--link-hover);
     }
     
     .pixelated {
@@ -80,7 +137,8 @@ samp {
 }
 
 .markdown pre {
-    @apply mt-4 p-4 bg-gray-50 rounded-lg overflow-auto;
+    @apply p-4 rounded-lg overflow-auto;
+    background-color: var(--surface);
 }
 
 .markdown code {
@@ -92,9 +150,12 @@ samp {
 }
 
 .markdown blockquote {
-    @apply pl-4 border-l-4 border-gray-200 italic mt-4;
+    @apply pl-4 border-l-4 italic mt-4;
+    border-color: var(--border);
+    color: var(--muted);
 }
 
 .markdown hr {
-    @apply my-8 border-gray-200;
+    @apply my-8;
+    border-color: var(--border);
 }

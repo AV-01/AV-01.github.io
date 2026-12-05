@@ -34,22 +34,22 @@
 <main>
     <div class="mt-12">
         {#if loaded && posts.length === 0}
-            <p class="font-serif text-base text-left mt-8 text-gray-600">
+            <p class="font-serif text-base text-left mt-8 text-[color:var(--muted)]">
                 no posts yet.
             </p>
         {/if}
         {#each posts as post}
-            <article class="mt-8 pb-8 border-b border-gray-200">
+            <article class="mt-8 pb-8 border-b border-[color:var(--border)]">
                 <h2 class="font-serif text-2xl font-semibold">
                     <a href="{base}/blog/{post.slug}" class="link-highlight">
                         {post.metadata.title}
                     </a>
                 </h2>
-                <div class="font-serif text-sm mt-2 text-gray-600">
+                <div class="font-serif text-sm mt-2 text-[color:var(--muted)]">
                     {formatDate(post.metadata.date)}
                 </div>
                 {#if post.metadata.description}
-                    <p class="font-serif mt-4 text-gray-700">{post.metadata.description}</p>
+                    <p class="font-serif mt-4 text-[color:var(--muted)]">{post.metadata.description}</p>
                 {/if}
             </article>
         {/each}

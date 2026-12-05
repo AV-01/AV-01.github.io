@@ -7,6 +7,6 @@
 
 <svg
   viewBox="0 0 24 24"
-  class="mr-2 h-4 w-4 shrink-0 fill-current text-blue-700"
+  class="mr-2 h-4 w-4 shrink-0 fill-current text-[color:var(--link)]"
   aria-hidden="true"
 ><path d={icons[name]} /></svg>

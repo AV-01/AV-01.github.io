@@ -22,6 +22,6 @@
     <iframe
         src={pdf}
         title="av mishra's resume"
-        class="mt-8 h-[80vh] w-full border border-gray-200"
+        class="mt-8 h-[80vh] w-full border border-[color:var(--border)]"
     ></iframe>
 </main>

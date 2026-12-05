@@ -4,6 +4,7 @@
     import { base } from '$app/paths';
     import { beforeNavigate, afterNavigate } from '$app/navigation';
     import { onMount } from 'svelte';
+    import ThemeToggle from '$lib/components/ThemeToggle.svelte';
 
     let contentEl;
     let ready = false;
@@ -16,6 +17,10 @@
 
     function showContent() {
         entering = false;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            if (contentEl) contentEl.style.opacity = '1';
+            return;
+        }
         requestAnimationFrame(() => { entering = true; });
     }
 
@@ -40,9 +45,9 @@
 </script>
 
 <div class="container mx-auto max-w-2xl p-4 pb-48">
-    <div class="flex items-start min-[480px]:items-center justify-between mt-8">
+    <header class="site-header mt-8">
         <a href="{base}/" class="font-serif text-3xl font-semibold">av mishra</a>
-        <nav class="font-serif text-base flex flex-col min-[480px]:flex-row items-end min-[480px]:items-center gap-1 min-[480px]:gap-4">
+        <nav class="site-nav font-serif text-base" aria-label="main navigation">
             <div class="text-right min-[480px]:text-center">
                 <a 
                     href="{base}/blog" 
@@ -72,7 +77,8 @@
                 >misc</a>
             </div>
         </nav>
-    </div>
+        <div class="theme-control"><ThemeToggle /></div>
+    </header>
 
     <div bind:this={contentEl} class="page-content" class:enter={entering} on:animationend={handleAnimationEnd}>
         <slot />
@@ -80,6 +86,34 @@
 </div>
 
 <style>
+    .site-header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .site-nav {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .theme-control {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    @media (min-width: 640px) {
+        .site-header { grid-template-columns: auto minmax(0, 1fr) auto; }
+        .site-nav { grid-column: 2; grid-row: 1; justify-self: end; }
+        .theme-control { grid-column: 3; }
+    }
+
+
     .page-content {
         opacity: 0;
     }
@@ -97,5 +131,8 @@
             opacity: 1;
             transform: none;
         }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .page-content.enter { animation: none; opacity: 1; }
     }
 </style>

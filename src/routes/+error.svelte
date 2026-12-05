@@ -5,8 +5,8 @@
 
 <main>
     <article class="font-serif mt-12">
-        <p class="text-6xl font-semibold text-gray-200">{$page.status}</p>
-        <p class="mt-4 text-gray-600">
+        <p class="text-6xl font-semibold text-[color:var(--muted)]">{$page.status}</p>
+        <p class="mt-4 text-[color:var(--muted)]">
             {#if $page.status === 404}
                 the page you're looking for doesn't exist.
             {:else}

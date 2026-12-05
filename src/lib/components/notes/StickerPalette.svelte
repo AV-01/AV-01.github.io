@@ -1,7 +1,6 @@
 <script>
     import { createEventDispatcher } from "svelte";
     import { onDestroy } from "svelte";
-    import { base } from "$app/paths";
     import { createWebHaptics } from "web-haptics/svelte";
 
     export let stickers = [];
@@ -37,8 +36,8 @@
     });
 </script>
 
-<aside class="palette flex flex-col gap-3">
-    <p class="palette-title mb-[0.4rem] flex w-full items-center justify-between gap-[0.35rem] text-[1.8rem] text-black [font-family:'Comic_Sans_MS','Comic_Sans',ui-serif,system-ui]">
+<aside class="palette flex flex-col gap-3 text-[color:var(--foreground)]">
+    <p class="palette-title mb-[0.4rem] flex w-full items-center justify-between gap-[0.35rem] text-[1.8rem] [font-family:'Comic_Sans_MS','Comic_Sans',ui-serif,system-ui]">
         <span class="palette-title-text flex-1 text-left">add stickers!</span>
         <button
             type="button"
@@ -53,10 +52,14 @@
             }}
             on:animationend={() => (reloadSpinning = false)}
             title="Reload"
+            aria-label="Reload stickers"
         >
             <span class="reload-tilt inline-block [transform-origin:50%_50%] transition-transform duration-150 ease-in-out">
                 <span class="reload-spin inline-block [transform-origin:50%_50%]">
-                    <img src="{base}/images/reload.png" alt="Reload" class="reload-icon block h-5 w-5" />
+                    <svg class="reload-icon block h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 7v5h-5M4 17v-5h5" />
+                        <path d="M6.1 7a7 7 0 0 1 11.55-1L20 9M4 15l2.35 3A7 7 0 0 0 17.9 17" />
+                    </svg>
                 </span>
             </span>
         </button>
@@ -70,7 +73,7 @@
         {#each stickers as src}
                 <button
                     type="button"
-                    class="palette-button flex w-full items-center justify-center border-0 bg-transparent p-0 [touch-action:none] enabled:cursor-pointer"
+                    class="palette-button flex w-full items-center justify-center rounded border-0 bg-transparent p-0 [touch-action:none] enabled:cursor-pointer"
                     on:pointerdown={(e) => handleMouseDown(e, src)}
                 >
                     <img
@@ -88,6 +91,36 @@
 </aside>
 
 <style>
+    .reload-button,
+    .palette-button {
+        color: var(--foreground);
+        transition: background-color 130ms ease, color 130ms ease;
+    }
+
+    .reload-button:enabled:hover,
+    .palette-button:enabled:hover {
+        background: var(--surface-hover);
+    }
+
+    .reload-button:enabled:active,
+    .palette-button:enabled:active {
+        background: var(--surface-hover);
+        color: var(--link-hover);
+    }
+
+    .reload-button:disabled,
+    .palette-button:disabled {
+        color: var(--muted);
+        opacity: 0.5;
+        cursor: default;
+    }
+
+    .reload-button:focus-visible,
+    .palette-button:focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 3px;
+    }
+
     .reload-button:hover .reload-tilt {
         transform: rotate(-18deg);
     }
@@ -105,14 +138,6 @@
         to { transform: rotate(360deg); }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-        .reload-tilt {
-            transition: none;
-        }
-        .reload-button.spinning .reload-spin {
-            animation: none;
-        }
-    }
 
     .palette-grid.palette-out {
         animation: paletteFadeDown 0.26s ease both;
@@ -145,5 +170,18 @@
     @keyframes paletteFadeUp {
         from { opacity: 0; transform: translateY(-10px); }
         to   { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .reload-button,
+        .palette-button,
+        .reload-tilt,
+        .palette-image {
+            transition: none;
+        }
+        .reload-button.spinning .reload-spin,
+        .palette-grid.palette-out,
+        .palette-grid.palette-in {
+            animation-duration: 0.01ms;
+        }
     }
 </style>

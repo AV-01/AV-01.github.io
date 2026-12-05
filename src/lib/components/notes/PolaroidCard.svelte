@@ -91,6 +91,15 @@
 </div>
 
 <style>
+    .polaroid-frame {
+        color: #171717;
+        color-scheme: light;
+    }
+
+    .polaroid-footer {
+        color: #171717;
+    }
+
     .polaroid-inner.loading {
         background: #f2f0ec;
     }
@@ -117,5 +126,11 @@
 
     .polaroid-frame.shadow {
         filter: drop-shadow(0px 4px 6px rgba(0, 0, 0, 0.2));
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .polaroid-bg {
+            animation: none;
+        }
     }
 </style>

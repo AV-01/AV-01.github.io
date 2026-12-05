@@ -46,12 +46,12 @@
     <article class="font-serif mt-12 mb-24">
         <h1 class="font-serif text-[2.5rem] font-bold leading-tight">{data.metadata.title}</h1>
         
-        <div class="mt-6 pl-4 border-l-2 border-gray-200 py-3 bg-gray-50/50">
-            <div class="text-gray-600 text-base">
+        <div class="mt-6 pl-4 border-l-2 border-[color:var(--border)] py-3 bg-[var(--surface)]">
+            <div class="text-[color:var(--muted)] text-base">
                 {formatDate(data.metadata.date)}
             </div>
             {#if data.metadata.description}
-                <div class="mt-2 text-gray-600 text-base">{data.metadata.description}</div>
+                <div class="mt-2 text-[color:var(--muted)] text-base">{data.metadata.description}</div>
             {/if}
         </div>
 
@@ -72,7 +72,7 @@
     }
 
     :global(.markdown h2 .header-anchor) {
-        @apply ml-2 opacity-0 text-blue-700 no-underline transition-opacity duration-100;
+        @apply ml-2 opacity-0 text-[color:var(--link)] no-underline transition-opacity duration-100;
         font-weight: normal;
     }
 
@@ -106,7 +106,7 @@
     }
 
     :global(.markdown pre) {
-        @apply my-6 p-5 bg-gray-50 rounded-lg overflow-x-auto;
+        @apply my-6 p-5 bg-[var(--surface)] rounded-lg overflow-x-auto;
     }
 
     :global(.markdown code) {
@@ -114,10 +114,10 @@
     }
 
     :global(.markdown a) {
-        @apply text-blue-700 hover:text-blue-900 transition-colors duration-100;
+        @apply text-[color:var(--link)] hover:text-[color:var(--link-hover)] transition-colors duration-100;
     }
 
     :global(.markdown blockquote) {
-        @apply my-6 pl-5 border-l-4 border-gray-200 italic text-gray-700;
+        @apply my-6 pl-5 border-l-4 border-[color:var(--border)] italic text-[color:var(--muted)];
     }
 </style> 
