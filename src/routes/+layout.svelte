@@ -58,6 +58,13 @@
                 >notes</a>
             </div>
             <div class="text-right min-[480px]:text-center">
+                <a
+                    href="{base}/resume"
+                    class="link-highlight"
+                    class:font-bold={$page.url.pathname === '/resume'}
+                >resume</a>
+            </div>
+            <div class="text-right min-[480px]:text-center">
                 <a 
                     href="{base}/misc" 
                     class="link-highlight"
