@@ -1033,7 +1033,7 @@
                                             <img
                                                 src={sticker.src}
                                                 alt="sticker"
-                                                class="deck-sticker-img h-full w-full object-contain"
+                                                class="deck-sticker-img h-full w-full object-fill"
                                                 style={stickerImgScale(sticker)}
                                                 draggable="false"
                                             />
