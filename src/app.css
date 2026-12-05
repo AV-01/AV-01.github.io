@@ -10,9 +10,9 @@
     --foreground: #1c1917;
     --muted: #625d58;
     --border: #d6d3d1;
-    --link: #1d4ed8;
-    --link-hover: #1e3a8a;
-    --focus: #2563eb;
+    --link: #c2410c;
+    --link-hover: #9a3412;
+    --focus: #ea580c;
     --danger: #b91c1c;
     --success: #166534;
 }
@@ -25,9 +25,9 @@
     --foreground: #efede8;
     --muted: #b8b3aa;
     --border: #45474d;
-    --link: #9dbfff;
-    --link-hover: #c8dcff;
-    --focus: #b8d2ff;
+    --link: #fdba74;
+    --link-hover: #fed7aa;
+    --focus: #fb923c;
     --danger: #ffa5a5;
     --success: #a2dfae;
 }
