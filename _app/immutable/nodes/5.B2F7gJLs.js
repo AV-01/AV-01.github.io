@@ -1,0 +1,1 @@
+import{t as m,a as o}from"../chunks/Cfm1k1hW.js";import"../chunks/yc90nUjG.js";import{f as r,n as s}from"../chunks/DQpSXnLT.js";import{M as i}from"../chunks/CxwMw-yO.js";var n=m('<!> <main><p class="font-sans text-base text-left mt-12">tbd</p></main>',1);function l(a){var t=n(),e=r(t);i(e,{meta:{title:"av mishra - misc",description:"misc"}}),s(2),o(a,t)}export{l as component};
