@@ -952,7 +952,7 @@
 
                 <svelte:fragment slot="footer">
                     <textarea
-                        class="note-text m-0 box-border w-full resize-none overflow-hidden border-0 bg-transparent p-0 [font-family:'Comic_Sans_MS','Comic_Sans',ui-serif,system-ui] text-[4.4cqi] leading-[1.1] [word-break:break-word] outline-none placeholder:text-[#7e776d]"
+                        class="polaroid-text note-text m-0 box-border w-full resize-none overflow-hidden border-0 bg-transparent p-0 text-[4.4cqi] leading-[1.1] [word-break:break-word] outline-none placeholder:text-[#7e776d]"
                         rows="1"
                         placeholder="leave a note"
                         bind:this={noteTextEl}
@@ -1043,7 +1043,7 @@
 
                                 <svelte:fragment slot="footer">
                                     {#if note.text.trim().length}
-                                        <p class="deck-text m-0 overflow-hidden p-0 [font-family:'Comic_Sans_MS','Comic_Sans',ui-serif,system-ui] leading-[1.1] [word-break:break-word] whitespace-pre-wrap [display:-webkit-box] [line-clamp:3] [-webkit-line-clamp:3] [-webkit-box-orient:vertical] deck-text-{note.textSizeLines || 3}l">{note.text}</p>
+                                        <p class="polaroid-text deck-text m-0 overflow-hidden p-0 leading-[1.1] [word-break:break-word] whitespace-pre-wrap [display:-webkit-box] [line-clamp:3] [-webkit-line-clamp:3] [-webkit-box-orient:vertical] deck-text-{note.textSizeLines || 3}l">{note.text}</p>
                                     {/if}
                                 </svelte:fragment>
                             </PolaroidCard>

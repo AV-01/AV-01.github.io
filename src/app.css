@@ -14,6 +14,18 @@ samp {
 }
 
 @font-face {
+    font-family: "Comic Neue";
+    src: url("/fonts/ComicNeue-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+.polaroid-text {
+    font-family: "Comic Sans MS", "Comic Sans", "Comic Neue", cursive;
+}
+
+@font-face {
     font-family: "HelveticaCondensed";
     src: url("/fonts/Helvetica_LT_Std_Condensed.woff2") format("woff2");
     font-weight: 400;
