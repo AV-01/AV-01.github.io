@@ -11,14 +11,14 @@
 />
 
 <main>
-  <p class="font-serif text-base text-left mt-12">
+  <p class="font-sans text-base text-left mt-12">
     hello, i'm av mishra. a cs student at uiuc. 
     i grew up in california, and before that i lived in india.
   </p>
 
   <section class="mt-8">
-    <h2 class="font-serif text-2xl font-semibold text-left">find me here</h2>
-    <ul class="font-serif text-base text-left mt-4">
+    <h2 class="font-display text-2xl font-semibold text-left">find me here</h2>
+    <ul class="font-sans text-base text-left mt-4">
       <li class="mt-2 flex items-center">
         <BrandIcon name="github" />
         <a href="https://github.com/AV-01" class="link-highlight"
@@ -60,8 +60,8 @@
   </section>
 
   <section class="mt-8">
-    <h2 class="font-serif text-2xl font-semibold text-left">contact</h2>
-    <p class="font-serif text-base text-left mt-4">
+    <h2 class="font-display text-2xl font-semibold text-left">contact</h2>
+    <p class="font-sans text-base text-left mt-4">
       email me:
       <a href="mailto:avm8@illinois.edu" class="link-highlight">avm8 [at] illinois [dot] edu</a>
       <br>

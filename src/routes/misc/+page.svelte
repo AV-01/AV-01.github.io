@@ -10,5 +10,5 @@
 />
 
 <main>
-    <p class="font-serif text-base text-left mt-12">tbd</p>
+    <p class="font-sans text-base text-left mt-12">tbd</p>
 </main>

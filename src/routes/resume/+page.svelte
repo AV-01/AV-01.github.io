@@ -13,7 +13,7 @@
 />
 
 <main>
-    <p class="font-serif text-base text-left mt-12">
+    <p class="font-sans text-base text-left mt-12">
         <a href={pdf} class="link-highlight" target="_blank" rel="noopener noreferrer">
             Aryavrat_Mishra_Resume_2028.pdf
         </a>

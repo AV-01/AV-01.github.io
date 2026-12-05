@@ -37,9 +37,14 @@ html {
 }
 
 body {
+    @apply font-sans;
     background-color: var(--page-bg);
     color: var(--foreground);
     text-transform: lowercase;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
 }
 
 :root[data-theme-ready] body {
@@ -105,19 +110,19 @@ samp {
 
 /* Markdown styles that match the site's design */
 .markdown {
-    @apply font-serif text-base;
+    @apply font-sans text-base;
 }
 
 .markdown h1 {
-    @apply text-2xl font-bold mt-8 mb-4 font-serif;
+    @apply text-2xl font-bold mt-8 mb-4 font-display;
 }
 
 .markdown h2 {
-    @apply text-xl font-semibold mt-8 mb-4 font-serif;
+    @apply text-xl font-semibold mt-8 mb-4 font-display;
 }
 
 .markdown h3 {
-    @apply text-lg font-semibold mt-6 mb-3 font-serif;
+    @apply text-lg font-semibold mt-6 mb-3 font-display;
 }
 
 .markdown p {

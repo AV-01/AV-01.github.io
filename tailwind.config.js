@@ -4,8 +4,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Source Sans 3"', 'sans-serif'],
-        serif: ['"Source Serif 4"', 'serif'],
+        sans: ['"Host Grotesk"', 'sans-serif'],
+        display: ['"Funnel Display"', 'sans-serif'],
         mono: ['"JetBrains Mono"', '"Fira Code"', '"Source Code Pro"', 'Consolas', 'Monaco', 'monospace'],
       },
     },

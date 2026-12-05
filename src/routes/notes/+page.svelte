@@ -858,8 +858,8 @@
     <section class="mt-4">
         <div class="flex items-start justify-between gap-6">
             <div>
-                <h2 class="font-serif text-2xl font-semibold text-left">Leave a note!</h2>
-                <p class="font-serif text-base text-left mt-2 text-[color:var(--muted)]">Build your own polaroid card, leave a note, and publish it to my website :)</p>
+                <h2 class="font-display text-2xl font-semibold text-left">Leave a note!</h2>
+                <p class="font-sans text-base text-left mt-2 text-[color:var(--muted)]">Build your own polaroid card, leave a note, and publish it to my website :)</p>
             </div>
             <button
                 class="header-camera-group flex min-w-[12rem] shrink-0 cursor-pointer flex-col items-center border-0 bg-transparent px-2 py-1 outline-none [-webkit-tap-highlight-color:transparent]"
@@ -872,7 +872,7 @@
                     alt="Polaroid camera"
                     class="header-camera h-auto w-[120px] [filter:drop-shadow(0_4px_4px_rgba(0,0,0,0.15))] transition-[filter,transform] duration-150 ease-in-out"
                 />
-                <span class="header-camera-hint mt-[0.6rem] whitespace-nowrap font-serif text-[0.7rem] text-[color:var(--muted)] transition-colors duration-150">
+                <span class="header-camera-hint mt-[0.6rem] whitespace-nowrap font-sans text-[0.7rem] text-[color:var(--muted)] transition-colors duration-150">
                     {#if showBuilder}
                         (click again for a new pic)
                     {:else}
@@ -977,7 +977,7 @@
             <div class="actions grid grid-cols-2 items-stretch gap-[0.9rem]">
                 <button
                     type="button"
-                    class="action-button action-button-clear rounded-xl border-[3px] border-current px-[0.9rem] pb-[0.5rem] pt-[0.7rem] text-[1.6rem] lowercase leading-none [font-family:'Comic_Sans_MS','Comic_Sans',ui-serif,system-ui] enabled:cursor-pointer disabled:cursor-default"
+                    class="action-button action-button-clear rounded-xl border-[3px] border-current px-[0.9rem] pb-[0.5rem] pt-[0.7rem] text-[1.6rem] lowercase leading-none font-sans enabled:cursor-pointer disabled:cursor-default"
                     on:click={clearStickers}
                     disabled={currentNote.stickers.length === 0}
                 >
@@ -985,7 +985,7 @@
                 </button>
                 <button
                     type="button"
-                    class="action-button action-button-delete rounded-xl border-[3px] border-current px-[0.9rem] pb-[0.5rem] pt-[0.7rem] text-[1.6rem] lowercase leading-none [font-family:'Comic_Sans_MS','Comic_Sans',ui-serif,system-ui] enabled:cursor-pointer disabled:cursor-default"
+                    class="action-button action-button-delete rounded-xl border-[3px] border-current px-[0.9rem] pb-[0.5rem] pt-[0.7rem] text-[1.6rem] lowercase leading-none font-sans enabled:cursor-pointer disabled:cursor-default"
                     on:click={deleteSelectedSticker}
                     disabled={selectedStickerId == null}
                 >
@@ -993,7 +993,7 @@
                 </button>
                 <button
                     type="button"
-                    class="action-button action-button-publish col-span-2 justify-self-stretch rounded-xl border-[3px] border-current px-[0.9rem] pb-[0.5rem] pt-[0.7rem] text-[1.6rem] lowercase leading-none [font-family:'Comic_Sans_MS','Comic_Sans',ui-serif,system-ui] enabled:cursor-pointer disabled:cursor-default"
+                    class="action-button action-button-publish col-span-2 justify-self-stretch rounded-xl border-[3px] border-current px-[0.9rem] pb-[0.5rem] pt-[0.7rem] text-[1.6rem] lowercase leading-none font-sans enabled:cursor-pointer disabled:cursor-default"
                     on:click={publishNote}
                     disabled={!canPublish || isPublishing}
                 >
@@ -1004,7 +1004,7 @@
                     {/if}
                 </button>
                 {#if publishError}
-                    <p class="publish-error col-span-2 m-0 text-center font-serif text-[0.8rem] text-[color:var(--danger)]">something went wrong – try again?</p>
+                    <p class="publish-error col-span-2 m-0 text-center font-sans text-[0.8rem] text-[color:var(--danger)]">something went wrong – try again?</p>
                 {/if}
             </div>
         </div>
@@ -1015,9 +1015,9 @@
 
     <section class="deck">
         {#if loadingNotes}
-            <p class="font-serif text-sm text-[color:var(--muted)]">loading notes...</p>
+            <p class="font-sans text-sm text-[color:var(--muted)]">loading notes...</p>
         {:else if publishedNotes.length === 0}
-            <p class="font-serif text-sm text-[color:var(--muted)]">no notes yet – make one!</p>
+            <p class="font-sans text-sm text-[color:var(--muted)]">no notes yet – make one!</p>
         {:else}
             <div class="deck-grid">
                 {#each publishedNotes as note (note.id)}
@@ -1054,7 +1054,7 @@
             {#if hasMore}
                 <div class="load-more-row mt-6 text-center">
                     <button
-                        class="load-more px-2 py-1 font-serif text-[0.95rem] enabled:cursor-pointer enabled:active:font-bold disabled:cursor-default"
+                        class="load-more px-2 py-1 font-sans text-[0.95rem] enabled:cursor-pointer enabled:active:font-bold disabled:cursor-default"
                         on:click={loadMore}
                         disabled={loadingMore}
                     >

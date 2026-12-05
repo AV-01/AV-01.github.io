@@ -46,8 +46,8 @@
 
 <div class="container mx-auto max-w-2xl p-4 pb-48">
     <header class="site-header mt-8">
-        <a href="{base}/" class="font-serif text-3xl font-semibold">av mishra</a>
-        <nav class="site-nav font-serif text-base" aria-label="main navigation">
+        <a href="{base}/" class="font-display text-3xl font-semibold">av mishra</a>
+        <nav class="site-nav font-sans text-base" aria-label="main navigation">
             <div class="text-right min-[480px]:text-center">
                 <a 
                     href="{base}/blog" 

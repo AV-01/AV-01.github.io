@@ -43,8 +43,8 @@
 }} />
 
 <main>
-    <article class="font-serif mt-12 mb-24">
-        <h1 class="font-serif text-[2.5rem] font-bold leading-tight">{data.metadata.title}</h1>
+    <article class="font-sans mt-12 mb-24">
+        <h1 class="font-display text-[2.5rem] font-bold leading-tight">{data.metadata.title}</h1>
         
         <div class="mt-6 pl-4 border-l-2 border-[color:var(--border)] py-3 bg-[var(--surface)]">
             <div class="text-[color:var(--muted)] text-base">
@@ -67,7 +67,7 @@
     }
 
     :global(.markdown h2) {
-        @apply font-serif text-[1.75rem] font-bold mt-10 mb-4 relative;
+        @apply font-display text-[1.75rem] font-bold mt-10 mb-4 relative;
         line-height: 1.2;
     }
 
@@ -85,7 +85,7 @@
     }
 
     :global(.markdown h3) {
-        @apply font-serif text-[1.3rem] font-semibold mt-6 mb-3;
+        @apply font-display text-[1.3rem] font-semibold mt-6 mb-3;
         line-height: 1.3;
     }
 

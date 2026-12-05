@@ -4,7 +4,7 @@
 </script>
 
 <main>
-    <article class="font-serif mt-12">
+    <article class="font-sans mt-12">
         <p class="text-6xl font-semibold text-[color:var(--muted)]">{$page.status}</p>
         <p class="mt-4 text-[color:var(--muted)]">
             {#if $page.status === 404}
