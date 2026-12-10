@@ -32,12 +32,17 @@ publish: True
 | `title` | heading on the post and on `/blog` |
 | `date` | `YYYY-MM-DD`; the list sorts newest first |
 | `description` | optional; shown under the title in the list |
-| `publish` | `False` keeps the post out of `/blog` |
-| `unlisted` | `True` does the same, for posts you want to share by link only |
+| `publish` | `False` skips the post at build time: no page at `/blog/<slug>` |
+| `unlisted` | `True` builds the page but hides it from `/blog`; reachable by URL |
 
-Both flags still build the page and prerender it — think "hidden from the
-index", not "private". Delete the file to remove the URL entirely. Omit both
-fields (or set `publish: True`) to make a post public.
+`publish: False` is enforced by the build, not just by the listing: the slug is
+not prerendered and `/blog/<slug>` returns 404. `unlisted: True` still builds
+the page, so it stays shareable by link. Omit both fields for a normal listed
+post.
+
+Neither flag hides the source. This repo is public, so every markdown file in
+`src/posts/` is readable on GitHub whether or not it is deployed. Treat
+`publish: False` as "not on the site", not "private".
 
 ## Previewing
 
@@ -119,5 +124,6 @@ npm run build     # catches broken frontmatter/markdown
 npm run deploy    # once GitHub Pages is wired up
 ```
 
-If a post is meant to stay private, leave `publish: False` in the frontmatter
-before deploying.
+If a post is not ready, set `publish: False` before deploying. It is skipped
+entirely, and the next deploy clears any stale copy of the page from the
+`gh-pages` branch.

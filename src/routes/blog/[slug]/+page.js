@@ -10,6 +10,10 @@ export async function load({ params }) {
             throw error(404, `Invalid post format for ${params.slug}`);
         }
 
+        if (post.metadata.publish === false) {
+            throw error(404, `No post ${params.slug}`);
+        }
+
         // Calculate word count from the raw markdown
         const rawMarkdown = post.default.toString();
         const wordCount = rawMarkdown

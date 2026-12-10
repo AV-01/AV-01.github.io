@@ -1,22 +1,17 @@
 export async function getAllPosts() {
     const posts = [];
-    const paths = import.meta.glob('/src/posts/*.md', { eager: true });
+    const metas = import.meta.glob('/src/posts/*.md', { eager: true, import: 'metadata' });
 
-    for (const path in paths) {
-        const file = paths[path];
+    for (const path in metas) {
+        const metadata = metas[path];
         const slug = path.split('/').at(-1)?.replace('.md', '');
 
-        if (file && typeof file === 'object' && 'metadata' in file && slug) {
-            if (file.metadata.publish === false) continue;
-            // Unlisted posts stay accessible via direct URL but are hidden from the list.
-            if (file.metadata.unlisted === true) continue;
-            
-            const post = {
-                metadata: file.metadata,
-                slug
-            };
-            posts.push(post);
-        }
+        if (!metadata || !slug) continue;
+        if (metadata.publish === false) continue;
+        // Unlisted posts stay accessible via direct URL but are hidden from the list.
+        if (metadata.unlisted === true) continue;
+
+        posts.push({ metadata, slug });
     }
 
     return posts.sort((a, b) => {
