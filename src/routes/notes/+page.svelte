@@ -858,18 +858,18 @@
     <section class="mt-4">
         <div class="flex items-start justify-between gap-6">
             <div>
-                <h2 class="font-display text-2xl font-semibold text-left">Leave a note!</h2>
-                <p class="font-sans text-base text-left mt-2 text-[color:var(--muted)]">Build your own polaroid card, leave a note, and publish it to my website :)</p>
+                <h2 class="font-display text-2xl font-semibold text-left">leave a note!</h2>
+                <p class="font-sans text-base text-left mt-2 text-[color:var(--muted)]">build your own polaroid card, leave a note, and publish it to my website :)</p>
             </div>
             <button
                 class="header-camera-group flex min-w-[12rem] shrink-0 cursor-pointer flex-col items-center border-0 bg-transparent px-2 py-1 outline-none [-webkit-tap-highlight-color:transparent]"
                 class:active={showBuilder}
                 on:click={startNewSession}
-                aria-label="Start a new polaroid"
+                aria-label="start a new polaroid"
             >
                 <img
                     src="{base}/images/polaroid_camera.png"
-                    alt="Polaroid camera"
+                    alt="polaroid camera"
                     class="header-camera h-auto w-[120px] [filter:drop-shadow(0_4px_4px_rgba(0,0,0,0.15))] transition-[filter,transform] duration-150 ease-in-out"
                 />
                 <span class="header-camera-hint mt-[0.6rem] whitespace-nowrap font-sans text-[0.7rem] text-[color:var(--muted)] transition-colors duration-150">

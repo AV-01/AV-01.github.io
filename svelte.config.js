@@ -1,6 +1,8 @@
 import adapter from '@sveltejs/adapter-static';
 import { mdsvex } from 'mdsvex';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
+import remarkMath from 'remark-math';
+import remarkKatex from './scripts/remark-katex.js';
 
 /** @type {import('@sveltejs/kit').Config} */
 const config = {
@@ -8,7 +10,8 @@ const config = {
     preprocess: [
         vitePreprocess(),
         mdsvex({
-            extensions: ['.md']
+            extensions: ['.md'],
+            remarkPlugins: [remarkMath, remarkKatex]
         })
     ],
 

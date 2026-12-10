@@ -2,6 +2,7 @@
     import { page } from '$app/stores';
     import Metadata from '$lib/components/Metadata.svelte';
     import { onMount } from 'svelte';
+    import 'katex/dist/katex.min.css';
     
     export let data;
 
@@ -64,6 +65,12 @@
 <style>
     :global(.markdown) {
         @apply text-[1.125rem] leading-[1.6];
+    }
+
+    :global(.markdown .katex-display) {
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: 0.25em 0;
     }
 
     :global(.markdown h2) {

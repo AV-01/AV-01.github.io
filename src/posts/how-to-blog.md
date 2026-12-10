@@ -75,6 +75,33 @@ Raw HTML works too, which is how you control size, framing, and video:
 Keep images reasonably small (a few hundred KB); they are committed to the
 repo and shipped with the site.
 
+## math
+
+use `$...$` for inline latex and `$$` on separate lines for display equations:
+
+```md
+inline math: $E = mc^2$.
+
+$$
+\sum_{n=1}^{N} n = \frac{N(N+1)}{2}
+$$
+```
+
+inline math: $E = mc^2$.
+
+$$
+\sum_{n=1}^{N} n = \frac{N(N+1)}{2}
+$$
+
+latex commands and braces work directly inside math, including `\frac`, `\sqrt`,
+`\int`, and `\begin{aligned}...\end{aligned}`. uppercase symbols stay uppercase.
+math uses katex's supported latex commands, not a full latex document or preamble.
+invalid commands fail the build so broken equations do not get published.
+
+escape literal dollar signs as `\$` in prose (for example, \$5). math inside
+inline code and fenced code blocks stays literal. frontmatter titles and
+descriptions are plain text, not math.
+
 ## Formatting notes
 
 - Markdown headings, lists, links, quotes, and fenced code blocks all work.

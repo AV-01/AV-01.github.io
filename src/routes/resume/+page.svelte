@@ -15,7 +15,7 @@
 <main>
     <p class="font-sans text-base text-left mt-12">
         <a href={pdf} class="link-highlight" target="_blank" rel="noopener noreferrer">
-            Aryavrat_Mishra_Resume_2028.pdf
+            aryavrat_mishra_resume_2028.pdf
         </a>
     </p>
 

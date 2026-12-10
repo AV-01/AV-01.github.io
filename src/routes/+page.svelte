@@ -12,8 +12,15 @@
 
 <main>
   <p class="font-sans text-base text-left mt-12">
-    hello, i'm av mishra. a cs student at uiuc. 
-    i grew up in california, and before that i lived in india.
+    hello, i'm av mishra. right now, i'm a cs student at uiuc. 
+    i grew up in california, and before that i lived in india. 
+    i daily drive arch linux with hyprland, although i may soon switch to nix-os and niri. 
+    i'm trying to transition from code oss(vscode) to neovim, but it's a slow process.
+    i also enjoy competitive programming, math, chess, and music. 
+    i love building software that solves real-world problems and makes a meaningful difference in people's lives. 
+    <br>
+    <br>
+    and most importantly, my favorite color is orange. 
   </p>
 
   <section class="mt-8">
@@ -22,7 +29,7 @@
       <li class="mt-2 flex items-center">
         <BrandIcon name="github" />
         <a href="https://github.com/AV-01" class="link-highlight"
-          >github (AV-01)</a
+          >github (av-01)</a
         >
       </li>
       <li class="mt-2 flex items-center">

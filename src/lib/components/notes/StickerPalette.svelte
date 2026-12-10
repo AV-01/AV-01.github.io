@@ -51,8 +51,8 @@
                 }
             }}
             on:animationend={() => (reloadSpinning = false)}
-            title="Reload"
-            aria-label="Reload stickers"
+            title="reload"
+            aria-label="reload stickers"
         >
             <span class="reload-tilt inline-block [transform-origin:50%_50%] transition-transform duration-150 ease-in-out">
                 <span class="reload-spin inline-block [transform-origin:50%_50%]">
