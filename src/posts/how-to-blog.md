@@ -1,9 +1,16 @@
 ---
-title: How this blog works
+title: how to blog
 date: '2026-12-04'
-description: how to write, illustrate, and publish posts
+description: or, how to write, illustrate, and publish posts
 unlisted: True
+Publish: False
 ---
+
+# a message from AV
+
+hey there! i had deepseek v4.1 flash(thanks, ncsa) go through this repo and explain how to write blog posts in the .md format. since forking this from kyle he's repo, i've added a way to write latex. every now and then when i'm writing a blog and i need to remember a formatting issue, i come back here and consult. aside from this page, every other blog post is written by me! i hope you enjoy reading this page, since you certainly must have searched my repo to find it.
+
+# Manual for bog
 
 This page is the manual for the blog. It is unlisted, so it does not show up on
 `/blog`, but it is still built and reachable at `/blog/how-to-blog`.
