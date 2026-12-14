@@ -151,7 +151,7 @@ $$
 \iff 17751
 $$
 
-And so, our final solution is 17,751 quintuples exist.
+And so, our final solution is $17,751$ quintuples exist.
 
 $\square$
 
