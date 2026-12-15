@@ -1,0 +1,1 @@
+import{Q as S,R as T,S as h,O as k,T as O}from"./BJZSzqp8.js";function t(r,i){return r===i||(r==null?void 0:r[O])===i}function x(r={},i,a,c){return S(()=>{var f,s;return T(()=>{f=s,s=[],h(()=>{r!==a(...s)&&(i(r,...s),f&&t(a(...f),r)&&i(null,...f))})}),()=>{k(()=>{s&&t(a(...s),r)&&i(null,...s)})}}),r}export{x as b};
