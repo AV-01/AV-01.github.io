@@ -3,7 +3,6 @@ title: how to blog
 date: '2026-12-04'
 description: or, how to write, illustrate, and publish posts
 unlisted: True
-Publish: False
 ---
 
 # a message from AV
@@ -86,6 +85,44 @@ Raw HTML works too, which is how you control size, framing, and video:
 
 Keep images reasonably small (a few hundred KB); they are committed to the
 repo and shipped with the site.
+
+## code
+
+Fenced code blocks use the same tags as Discord: put the language right after
+the backticks.
+
+```python
+def greet(name: str) -> str:
+    return f"hello, {name}"
+```
+
+```cpp
+#include <iostream>
+
+int main() {
+    std::cout << "hello\n";
+    return 0;
+}
+```
+
+The tag is case-insensitive, and anything Prism supports works (`js`, `ts`,
+`bash`, `rust`, `go`, `zig`, `sql`, `html`, `css`, ...). Common tags from other
+sites are aliased too:
+
+| fence tag | language |
+| --- | --- |
+| `py` / `python` | Python |
+| `cpp` / `c++` / `cx` | C++ |
+| `c` | C |
+| `cs` / `c#` | C# |
+| `rs` / `rust` | Rust |
+| `golang` / `go` | Go |
+| `ps1` / `powershell` | PowerShell |
+| `js` / `javascript`, `ts` / `typescript` | JavaScript, TypeScript |
+| `html`, `css`, `md`, `yaml` / `yml`, `bash` / `sh` | the usual suspects |
+
+An unknown or missing tag still renders as a code block, just without colors.
+Every block gets a small label with its tag and a copy button.
 
 ## math
 

@@ -33,10 +33,24 @@
         document.body.classList.add('ready');
         showContent();
         ready = true;
+
+        // bfcache restore (back/forward): the page comes back exactly as it was
+        // frozen, possibly with content hidden. No navigate events fire on
+        // restore, so re-show it here.
+        const onPageShow = (event) => {
+            if (event.persisted && contentEl && contentEl.style.opacity === '0') {
+                showContent();
+            }
+        };
+        window.addEventListener('pageshow', onPageShow);
+        return () => window.removeEventListener('pageshow', onPageShow);
     });
 
-    beforeNavigate(() => {
-        if (ready) hideContent();
+    // Unload-bound navigations (external links, tab close) never trigger a
+    // matching afterNavigate. Hiding content for them would freeze the page
+    // hidden when the browser restores it from bfcache.
+    beforeNavigate((navigation) => {
+        if (ready && !navigation.willUnload) hideContent();
     });
 
     afterNavigate(() => {
@@ -61,13 +75,6 @@
                     class="link-highlight"
                     class:font-bold={$page.url.pathname.startsWith('/notes')}
                 >notes</a>
-            </div>
-            <div class="text-right min-[480px]:text-center">
-                <a
-                    href="{base}/resume"
-                    class="link-highlight"
-                    class:font-bold={$page.url.pathname === '/resume'}
-                >resume</a>
             </div>
             <div class="text-right min-[480px]:text-center">
                 <a 

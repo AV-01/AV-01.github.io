@@ -1,10 +1,12 @@
 <script>
-    import { page } from '$app/stores';
     import Metadata from '$lib/components/Metadata.svelte';
+    import { afterNavigate } from '$app/navigation';
     import { onMount } from 'svelte';
     import 'katex/dist/katex.min.css';
     
     export let data;
+
+    let contentEl;
 
     function formatDate(dateString) {
         const date = new Date(dateString);
@@ -17,25 +19,101 @@
         });
     }
 
-    onMount(() => {
-        // Add anchor links to h2 headers
-        const h2s = document.querySelectorAll('.markdown h2');
-        h2s.forEach(h2 => {
-            h2.classList.add('group');
-            
-            const id = h2.textContent
-                .toLowerCase()
-                .replace(/[^a-z0-9]+/g, '-')
-                .replace(/(^-|-$)/g, '');
-            h2.id = id;
-            
-            const link = document.createElement('a');
-            link.href = `#${id}`;
-            link.className = 'header-anchor';
-            link.setAttribute('aria-hidden', 'true');
-            h2.appendChild(link);
+    async function copyText(text) {
+        if (navigator.clipboard?.writeText) {
+            try {
+                await navigator.clipboard.writeText(text);
+                return;
+            } catch {
+                // fall through to the selection-based copy
+            }
+        }
+
+        const area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.top = '-1000px';
+        document.body.appendChild(area);
+        area.select();
+        const copied = document.execCommand('copy');
+        area.remove();
+        if (!copied) throw new Error('copy failed');
+    }
+
+    function addLanguageBar(pre) {
+        if (pre.parentElement?.classList.contains('code-block')) return;
+
+        const code = pre.querySelector('code');
+        const tag = (code?.className || pre.className).match(/language-([^\s]+)/)?.[1];
+        const lang = !tag || tag === 'undefined' ? 'text' : tag;
+
+        const figure = document.createElement('figure');
+        figure.className = 'code-block';
+
+        const bar = document.createElement('figcaption');
+        bar.className = 'code-block-bar';
+
+        const label = document.createElement('span');
+        label.className = 'code-block-lang';
+        label.textContent = lang;
+
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'code-block-copy';
+        button.textContent = 'copy';
+        button.setAttribute('aria-label', `copy ${lang} code`);
+
+        let reset;
+        button.addEventListener('click', async () => {
+            try {
+                await copyText(code ? code.textContent : pre.textContent);
+                button.textContent = 'copied';
+            } catch {
+                button.textContent = 'copy failed';
+            }
+            clearTimeout(reset);
+            reset = setTimeout(() => { button.textContent = 'copy'; }, 1500);
         });
-    });
+
+        bar.append(label, button);
+        pre.replaceWith(figure);
+        figure.append(bar, pre);
+    }
+
+    function addHeadingAnchor(h2) {
+        if (h2.querySelector('.header-anchor')) return;
+
+        h2.classList.add('group');
+        
+        const id = h2.textContent
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/(^-|-$)/g, '');
+        h2.id = id;
+        
+        const link = document.createElement('a');
+        link.href = `#${id}`;
+        link.className = 'header-anchor';
+        link.setAttribute('aria-hidden', 'true');
+        h2.appendChild(link);
+    }
+
+    function enhanceArticle(root) {
+        if (!root) return;
+
+        // Svelte replaces the rendered markdown when the slug changes; drop
+        // wrappers whose <pre> was destroyed with the old post.
+        root.querySelectorAll('.code-block').forEach((figure) => {
+            if (!figure.querySelector('pre')) figure.remove();
+        });
+
+        root.querySelectorAll('pre').forEach(addLanguageBar);
+        root.querySelectorAll('h2').forEach(addHeadingAnchor);
+    }
+
+    onMount(() => enhanceArticle(contentEl));
+    afterNavigate(() => enhanceArticle(contentEl));
 </script>
 
 <Metadata meta={{
@@ -56,7 +134,7 @@
             {/if}
         </div>
 
-        <div class="markdown mt-12 leading-relaxed">
+        <div class="markdown mt-12 leading-relaxed" bind:this={contentEl}>
             <svelte:component this={data.content} />
         </div>
     </article>
@@ -110,14 +188,6 @@
 
     :global(.markdown li) {
         @apply my-2;
-    }
-
-    :global(.markdown pre) {
-        @apply my-6 p-5 bg-[var(--surface)] rounded-lg overflow-x-auto;
-    }
-
-    :global(.markdown code) {
-        @apply font-mono text-[0.9em];
     }
 
     :global(.markdown a) {

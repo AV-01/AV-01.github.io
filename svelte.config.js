@@ -11,7 +11,21 @@ const config = {
         vitePreprocess(),
         mdsvex({
             extensions: ['.md'],
-            remarkPlugins: [remarkMath, remarkKatex]
+            remarkPlugins: [remarkMath, remarkKatex],
+            highlight: {
+                // Fence tags Prism does not ship an alias for. Everything else
+                // Prism supports (py, js, ts, bash, rust, zig, ...) resolves
+                // through its own component aliases.
+                alias: {
+                    'c++': 'cpp',
+                    'c#': 'csharp',
+                    'f#': 'fsharp',
+                    cx: 'cpp',
+                    golang: 'go',
+                    rs: 'rust',
+                    ps1: 'powershell'
+                }
+            }
         })
     ],
 

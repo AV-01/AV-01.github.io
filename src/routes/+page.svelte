@@ -50,19 +50,6 @@
           >codeforces (avcoding)</a
         >
       </li>
-      <!-- <li class="mt-2 flex items-center">
-        <BrandIcon name="chess" />
-        <a href="https://www.chess.com/member/your-handle" class="link-highlight"
-          >chess (your-handle)</a
-        >
-      </li> -->
-
-      <!-- <li class="mt-2 flex items-center">
-        <BrandIcon name="spotify" />
-        <a href="https://open.spotify.com/user/your-user-id" class="link-highlight"
-          >spotify (your name)</a
-        >
-      </li> -->
     </ul>
   </section>
 

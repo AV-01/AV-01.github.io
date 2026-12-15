@@ -15,6 +15,22 @@
     --focus: #ea580c;
     --danger: #b91c1c;
     --success: #166534;
+
+    /* Prism token colors, light */
+    --code-comment: #6b6257;
+    --code-keyword: #b3261e;
+    --code-string: #0b6e4f;
+    --code-number: #0550ae;
+    --code-function: #7c3aed;
+    --code-class: #9a3412;
+    --code-operator: #b3261e;
+    --code-punctuation: #57534e;
+    --code-tag: #116329;
+    --code-attr: #0550ae;
+    --code-builtin: #9a3412;
+    --code-regex: #116329;
+    --code-deleted: #b91c1c;
+    --code-inserted: #166534;
 }
 
 :root[data-theme="dark"] {
@@ -30,6 +46,22 @@
     --focus: #fb923c;
     --danger: #ffa5a5;
     --success: #a2dfae;
+
+    /* Prism token colors, dark */
+    --code-comment: #9b958b;
+    --code-keyword: #ff8a80;
+    --code-string: #a5d6ff;
+    --code-number: #79c0ff;
+    --code-function: #d2a8ff;
+    --code-class: #ffa657;
+    --code-operator: #ff8a80;
+    --code-punctuation: #d6d3d1;
+    --code-tag: #7ee787;
+    --code-attr: #79c0ff;
+    --code-builtin: #ffa657;
+    --code-regex: #7ee787;
+    --code-deleted: #ffa5a5;
+    --code-inserted: #a2dfae;
 }
 
 html {
@@ -135,12 +167,179 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .markdown pre {
-    @apply p-4 rounded-lg overflow-auto;
+    @apply my-6 rounded-lg overflow-x-auto;
+    padding: 1rem 1.25rem;
     background-color: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--foreground);
+    font-size: 0.875rem;
+    line-height: 1.65;
+    tab-size: 4;
+}
+
+.markdown pre code {
+    @apply font-mono;
+    display: block;
+    padding: 0;
+    background: none;
+    border: 0;
+    color: inherit;
+    font-size: inherit;
+    white-space: pre;
 }
 
 .markdown code {
-    @apply font-mono text-sm;
+    @apply font-mono;
+}
+
+.markdown :not(pre) > code {
+    padding: 0.1em 0.35em;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0.3rem;
+    font-size: 0.875em;
+}
+
+/* code blocks get a language label and copy button client-side */
+.markdown .code-block {
+    @apply my-6 rounded-lg overflow-hidden;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+}
+
+.markdown .code-block pre {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+}
+
+.markdown .code-block-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.3rem 0.75rem;
+    background-color: var(--surface-hover);
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 0.72rem;
+    line-height: 1.4;
+}
+
+.markdown .code-block-lang {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.markdown .code-block-copy {
+    flex: none;
+    padding: 0.15rem 0.5rem;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 0.3rem;
+    color: var(--muted);
+    font: inherit;
+    cursor: pointer;
+}
+
+.markdown .code-block-copy:hover {
+    background-color: var(--surface);
+    color: var(--foreground);
+}
+
+/* Prism token colors */
+.markdown .token.comment,
+.markdown .token.prolog,
+.markdown .token.doctype,
+.markdown .token.cdata {
+    color: var(--code-comment);
+    font-style: italic;
+}
+
+.markdown .token.punctuation {
+    color: var(--code-punctuation);
+}
+
+.markdown .token.namespace {
+    opacity: 0.75;
+}
+
+.markdown .token.property,
+.markdown .token.boolean,
+.markdown .token.number,
+.markdown .token.constant,
+.markdown .token.symbol,
+.markdown .token.deleted {
+    color: var(--code-number);
+}
+
+.markdown .token.tag {
+    color: var(--code-tag);
+}
+
+.markdown .token.selector,
+.markdown .token.attr-name,
+.markdown .token.string,
+.markdown .token.char,
+.markdown .token.inserted {
+    color: var(--code-string);
+}
+
+.markdown .token.attr-value {
+    color: var(--code-attr);
+}
+
+.markdown .token.builtin {
+    color: var(--code-builtin);
+}
+
+.markdown .token.operator,
+.markdown .token.entity,
+.markdown .token.url {
+    color: var(--code-operator);
+    background: none;
+}
+
+.markdown .token.atrule,
+.markdown .token.keyword,
+.markdown .token.directive,
+.markdown .token.directive-hash {
+    color: var(--code-keyword);
+}
+
+.markdown .token.function,
+.markdown .token.function-definition {
+    color: var(--code-function);
+}
+
+.markdown .token.class-name {
+    color: var(--code-class);
+}
+
+.markdown .token.regex,
+.markdown .token.important,
+.markdown .token.variable {
+    color: var(--code-regex);
+}
+
+.markdown .token.deleted {
+    color: var(--code-deleted);
+}
+
+.markdown .token.inserted {
+    color: var(--code-inserted);
+}
+
+.markdown .token.bold,
+.markdown .token.important {
+    font-weight: 600;
+}
+
+.markdown .token[class~="italic"] {
+    font-style: italic;
 }
 
 .markdown a {
