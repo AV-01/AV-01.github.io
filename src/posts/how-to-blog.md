@@ -86,6 +86,92 @@ Raw HTML works too, which is how you control size, framing, and video:
 Keep images reasonably small (a few hundred KB); they are committed to the
 repo and shipped with the site.
 
+### theme-aware drawings
+
+Drawings should be SVG, not PNG, and should take their colors from CSS
+variables so they flip with the site theme. The site exposes five illustration
+tokens (defined in `src/app.css`, light and dark values):
+
+| token | use |
+| --- | --- |
+| `--art-ink` | outlines and text |
+| `--art-paper` | fills that should match the page background |
+| `--art-muted` | secondary lines, hatching |
+| `--art-accent` | the one color that should pop |
+| `--art-accent-2` | an optional second color |
+
+**Inline SVG (preferred).** Paste the SVG straight into the markdown and use
+those tokens in `fill` / `stroke`. It inherits the page's variables, so the
+toggle updates it instantly and there is no second file to keep in sync:
+
+```html
+<svg viewBox="0 0 360 140" role="img" aria-label="sketch of a curve with a marked point"
+     style="display: block; width: 100%; max-width: 420px; margin: 1.5rem auto;">
+  <rect x="4" y="4" width="352" height="132" rx="12"
+        fill="var(--art-paper)" stroke="var(--art-ink)" stroke-width="2" />
+  <path d="M28 112 H332 M28 112 V18" fill="none"
+        stroke="var(--art-ink)" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M32 100 C 80 96, 92 30, 140 40 S 210 118, 256 70 S 300 28, 326 36"
+        fill="none" stroke="var(--art-ink)" stroke-width="3" stroke-linecap="round" />
+  <circle cx="256" cy="70" r="7" fill="var(--art-accent)" />
+  <path d="M256 70 V112" fill="none" stroke="var(--art-accent-2)"
+        stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round" />
+</svg>
+```
+
+That renders as:
+
+<svg viewBox="0 0 360 140" role="img" aria-label="sketch of a curve with a marked point" style="display: block; width: 100%; max-width: 420px; margin: 1.5rem auto;">
+  <rect x="4" y="4" width="352" height="132" rx="12" fill="var(--art-paper)" stroke="var(--art-ink)" stroke-width="2" />
+  <path d="M28 112 H332 M28 112 V18" fill="none" stroke="var(--art-ink)" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M32 100 C 80 96, 92 30, 140 40 S 210 118, 256 70 S 300 28, 326 36" fill="none" stroke="var(--art-ink)" stroke-width="3" stroke-linecap="round" />
+  <circle cx="256" cy="70" r="7" fill="var(--art-accent)" />
+  <path d="M256 70 V112" fill="none" stroke="var(--art-accent-2)" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round" />
+</svg>
+
+Switch the site theme: the lines invert, the accent swaps to its dark value.
+
+**Two exported files.** If a drawing cannot be inline (a raster, or a traced
+illustration), export a light and a dark copy and wrap them in `.theme-pair`.
+Only the one matching `html[data-theme]` is shown:
+
+```html
+<div class="theme-pair">
+  <img class="theme-light" src="/blog/foo-light.svg" alt="description">
+  <img class="theme-dark" src="/blog/foo-dark.svg" alt="description">
+</div>
+```
+
+**Single black-ink drawing.** Draw black lines on transparent, export one
+file, and add `class="art-invert"` to the `<img>`. In dark mode CSS inverts it
+to white ink. Works for PNG and SVG; don't use it when the drawing has colors
+to preserve.
+
+```html
+<img class="art-invert" src="/blog/sketch.png" alt="description">
+```
+
+Note: an SVG loaded through `<img src="...">` is isolated from the page, so it
+cannot read `--art-*` or `html[data-theme]`. Only inline SVG gets the live
+theme switch; inside an `<img>` SVG you would have to rely on
+`prefers-color-scheme`, which ignores the site's manual toggle.
+
+#### how to draw them
+
+- **Pure line art / diagrams:** write the SVG by hand or generate it (this
+  curve demo is ~8 lines). Best control, tiny files, theme-aware for free.
+- **Sketchy illustrations:** draw in Excalidraw (rough, hand-drawn look) or
+  Krita / Procreate, export SVG (Excalidraw: "Export to SVG"), then replace the
+  colors with `var(--art-*)` tokens. In Inkscape select an object and set its
+  fill/stroke to a token; Figma can do the same in dev mode or you can find and
+  replace the hex values.
+- **Raster:** use two exports with `.theme-pair`, or black ink +
+  `.art-invert` if there is no color.
+- Keep the palette small: ink + paper + one accent reads well in both themes.
+  Avoid pure black/white hardcoded fills in inline SVG — use `--art-ink` and
+  `--art-paper` so they don't glare or vanish on the opposite background.
+- Optimize with `npx svgo file.svg` before saving under `static/blog/`.
+
 ## code
 
 Fenced code blocks use the same tags as Discord: put the language right after
@@ -150,6 +236,26 @@ invalid commands fail the build so broken equations do not get published.
 escape literal dollar signs as `\$` in prose (for example, \$5). math inside
 inline code and fenced code blocks stays literal. frontmatter titles and
 descriptions are plain text, not math.
+
+## tangents
+
+use Nutshell expandable bubbles to go on long tangents without derailing the
+main text. link with a colon at the start of the link text, and park the tangent
+body under a hidden `:x` heading at the bottom of the post:
+
+```md
+the derivative is basically [:the slope of the tangent line](#Slope), so...
+
+## :x Slope
+
+the slope is rise over run. this can contain math like $m = \Delta y / \Delta x$,
+code blocks, images, and more.
+```
+
+the `:x` heading and everything under it is hidden from the article and only
+shown inside the bubble. tangents can contain colon-links of their own (recursive
+bubbles). math and syntax highlighting inside tangents work normally. the link
+label is plain text, so put math in the tangent body, not in the `[:label]`.
 
 ## Formatting notes
 

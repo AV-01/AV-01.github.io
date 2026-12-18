@@ -17,4 +17,6 @@ we have a user keep adjusting a slider or answer yes or no questions: ex is this
 
 actually this one probably already exists. maybe scrap idea?
 
-3. that's all i got for now
+3. server only for ai operations
+
+sort of like muse

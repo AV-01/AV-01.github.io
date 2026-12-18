@@ -35,7 +35,13 @@ const config = {
             strict: false  // Set to false to bypass the dynamic route restriction if needed
         }),
         prerender: {
-            entries: ['*']  // Tries to prerender all routes
+            entries: ['*'],  // Tries to prerender all routes
+            // Blog tangents use Nutshell links like [:term](#Heading). JS
+            // intercepts them and matches headings by text, so they don't
+            // need a matching DOM id in the prerendered HTML.
+            handleMissingId: ({ path, message }) => {
+                if (!path.startsWith('/blog/')) throw new Error(message);
+            }
         }
     }
 };

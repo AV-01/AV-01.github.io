@@ -1,7 +1,8 @@
 <script>
     import Metadata from '$lib/components/Metadata.svelte';
     import { afterNavigate } from '$app/navigation';
-    import { onMount } from 'svelte';
+    import { onMount, onDestroy } from 'svelte';
+    import { startNutshell, stopNutshell } from '$lib/nutshell';
     import 'katex/dist/katex.min.css';
     
     export let data;
@@ -110,9 +111,26 @@
 
         root.querySelectorAll('pre').forEach(addLanguageBar);
         root.querySelectorAll('h2').forEach(addHeadingAnchor);
+
+        startNutshell(root, location.pathname).catch((error) => {
+            console.error('nutshell failed to start:', error);
+        });
     }
 
-    onMount(() => enhanceArticle(contentEl));
+    // Nutshell calls preventDefault but not stopPropagation, so SvelteKit's
+    // router would still see expandable links and push their #hash to history.
+    function guardNutshellClicks(event) {
+        if (event.target.closest?.('a.nutshell-expandable')) event.stopPropagation();
+    }
+
+    onMount(() => {
+        contentEl?.addEventListener('click', guardNutshellClicks);
+        enhanceArticle(contentEl);
+        return () => contentEl?.removeEventListener('click', guardNutshellClicks);
+    });
+
+    onDestroy(stopNutshell);
+
     afterNavigate(() => enhanceArticle(contentEl));
 </script>
 
