@@ -1,7 +1,7 @@
 ---
-title: making this website
+title: Hello World
 date: '2026-12-04'
-description: or, what i did instead of studying for finals.
+description: or, what I did instead of studying for finals.
 publish: True
 ---
 

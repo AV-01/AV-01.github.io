@@ -61,7 +61,13 @@ Center faces only show 1 color, edge cubies show 2 colors, and corner cubies sho
   <img class="theme-dark" src="/blog/the-math-behind-rubiks-cubes/DarkRubiksLabelled.svg" alt="rubiks-cube-labelled-dark-svg">
 </div>
 
-If this idea of a Rubik's cube is still hard to understand, I reccomend playing around with [this simulation](https://iamthecu.be/) for a little bit. You can see the core of the cube, as well as just the edge or corner [:cubies](#cubie_vs_cubelet).
+If this idea of a Rubik's cube is still hard to understand, I reccomend playing around with [:this simulation](#cube_simulation) for a little bit. You can see the core of the cube, as well as just the edge or corner [:cubies](#cubie_vs_cubelet).
+
+## :x cube_simulation
+
+<iframe src="https://iamthecu.be/" title="Interactive Rubik's Cube Explorer" loading="lazy" sandbox="allow-scripts" style="width: 100%; height: 520px; border: 0;"></iframe>
+
+Cube Explorer by [Stewart Smith](https://stewartsmith.io/). You can also [open the simulation in its own tab](https://iamthecu.be/).
 
 ## :x valid_states
 

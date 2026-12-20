@@ -1,15 +1,13 @@
 ---
-title: my first putnam
+title: My First Putnam
 date: '2026-12-13'
 description: or, how i failed a really long math test
 publish: True
 ---
 
-# intro
+# Introduction
 
-on december 5th, 2026, i sat and took the 87th william lowell putnam mathematical competition. now, this was a very hectic day. in fact, i didn't even really remember signing up to the take the putnam. before i even woke up, my day was already double booked. from 1pm - 2pm, i had to go to a [CS SAIL](https://sail.cs.illinois.edu/) meeting, while simultaneously attending session b of putnam. then, right after the test, i had to go meet with [jaseer](https://www.jaseer.com/) and tejas to win the [neurohack hackathon](https://neurohack-fall-2026.devpost.com/)(which we unfortunately lost 🥲). i ended up skipping session B. however, i did get to do all of A, C, and D! each session has 3 question each, and you get 90 minutes to write your solutions in each session.
-
-i wiffed a calc question(A3), ended up overthinking and undercounting(A1), and was just plain lost for most of these questions. i ultimately only submitted one solution for C1. in this blog post, i will go over my approach for this. my proof ended up being 3 pages(i overexplained for sure), so i'll keep it brief here. i walked in with no preperation, and was basically expecting a 0 on this. so, getting the solution to one problem made me very happy! let's begin.
+I took my first Putnam Exam this year, and I didn't do nearly enough preperation. However, I was blessed that this easy problem came up! I'm very happy that I was able to solve a problem, and I found the problem interesting. Here is my solution for Problem C1 from the 87th William Lowell Putnam Mathematical Competition!
 
 # The Problem(C1)
 
@@ -107,15 +105,11 @@ $$
 
 We can actually see that if we plot these two variables against each other, they enclose a finite region. All the lattice points within this region(and on the border) will be a unique $(c, e)$ pair, and since $a, b, d$ rely on the values of $(c, e)$, they also correspond to a distinct quintuple $(a,b,c,d,e)$.
 
-```
-side note: in the putnam exam, i actually drew this shaded region, with e on the y-axis and c on the x-axis. this was for visualization. i'm too lazy to re-draw it, so here's a picture from desmos.
+We can plot all values of $e$ and $c$, with $e$ on the y-axis and $c$ on the x-axis, while respecting the inequalities.
 
 https://www.desmos.com/calculator/mxjvmbyxzc
 
-the full line(generated with help of ai) for the last inequality is:
-\max(-50, -100 - x) \le y \le \min(50, 100 - x) \left\{-100 \le x \le 100\right\}
-```
-![https://www.desmos.com/calculator/mxjvmbyxzc](/blog/my-first-putnam/graph-image.png)
+![putnam-graph-image](/blog/my-first-putnam/graph-image.png)
 
 Now, we must calculate the number of lattice points within the region and on the border. To do this, we can consider each value of $c$, and the number of possible $e$ values there are. Starting from $c = -50$ and sliding towards $c=50$, we add up all the counts. As evidenced by the graph, this looks something like:
 
